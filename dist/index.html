@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมเปิดป้ายทายภาพ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/41c2fe_193480709ebe41a5959a0620a869b26a~mv2.png/v1/crop/x_0,y_5,w_376,h_255/fill/w_154,h_104,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/41c2fe_193480709ebe41a5959a0620a869b26a~mv2.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1 class="app-title">
+            <i class="bi bi-puzzle-fill"></i>
+            เกมเปิดป้ายทายภาพ
+        </h1>
+        <div class="progress-pill" id="progress-pill" title="จำนวนช่องที่เปิดแล้ว">
+            <i class="bi bi-eye"></i>
+            <span id="progress-text">0/20</span>
+        </div>
+    </header>
+
+    <main>
+        <div id="game-container">
+            <div class="dropzone-hint" id="dropzone-hint">
+                <i class="bi bi-cloud-arrow-up-fill"></i>
+                <span>ลากรูปมาวางที่นี่<br>หรือกดปุ่มเลือกภาพ</span>
+            </div>
+            <img id="background-img" src="" alt="ภาพที่ต้องทาย" />
+            <div id="grid"></div>
+        </div>
+    </main>
+
+    <div class="controls">
+        <label for="multiImageInput" class="custom-file-upload" title="เลือกรูปภาพ">
+            <i class="bi bi-images"></i>
+            <span class="btn-label">เลือกภาพ</span>
+        </label>
+        <input type="file" id="multiImageInput" accept="image/*" multiple>
+
+        <div class="divider"></div>
+
+        <button class="btn-icon" id="btn-prev" onclick="previousImage()" title="ภาพก่อนหน้า (←)">
+            <i class="bi bi-arrow-left-circle"></i>
+        </button>
+        <span id="image-counter">—</span>
+        <button class="btn-icon" id="btn-next" onclick="nextImage()" title="ภาพถัดไป (→)">
+            <i class="bi bi-arrow-right-circle"></i>
+        </button>
+
+        <div class="divider"></div>
+
+        <button class="btn-icon" id="btn-reveal" onclick="revealAll()" title="เปิดทั้งหมด (Space)">
+            <i class="bi bi-eye-fill"></i>
+        </button>
+        <button class="btn-icon" id="btn-reset-tiles" onclick="resetTiles()" title="ปิดช่องใหม่ (R)">
+            <i class="bi bi-grid-3x3-gap-fill"></i>
+        </button>
+        <button class="btn-icon" id="btn-clear" onclick="clearAll()" title="ล้างทั้งหมด (Esc)">
+            <i class="bi bi-trash"></i>
+        </button>
+        <button class="btn-icon" id="btn-fullscreen" onclick="toggleFullscreen()" title="เต็มจอ (F)">
+            <i class="bi bi-fullscreen"></i>
+        </button>
+    </div>
+
+    <!-- เคล็ดลับคีย์ลัด -->
+    <div class="hotkeys-hint">
+        <kbd>1</kbd>–<kbd>20</kbd> เปิดช่อง · <kbd>←</kbd><kbd>→</kbd> เปลี่ยนภาพ · <kbd>Space</kbd> เปิดทั้งหมด · <kbd>R</kbd> ปิดช่อง · <kbd>F</kbd> เต็มจอ
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
